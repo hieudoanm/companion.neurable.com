@@ -37,7 +37,7 @@ interface RootLayoutProps {
 }
 
 const RootLayout: FC<RootLayoutProps> = ({ children }) => (
-  <html lang="en" className="scroll-smooth">
+  <html lang="en" className="scroll-smooth" data-theme="neurable-dark">
     <body>
       <Navbar />
       {children}

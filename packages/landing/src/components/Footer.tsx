@@ -3,26 +3,33 @@ import type { FC } from 'react';
 const GITHUB_URL = 'https://github.com/hieudoanm/companion.neurable.com';
 
 const Footer: FC = () => (
-  <footer className="site-footer">
-    <div className="container footer-grid">
-      <div>
+  <footer className="bg-black/10 py-8">
+    <div className="mx-auto flex w-[min(1120px,calc(100%-40px))] flex-wrap items-start justify-between gap-8">
+      <div className="max-w-md">
         <strong>Neurable Companion</strong>
-        <p>
-          Independent open-source software for inspectable EEG acquisition,
-          quality control, metrics, and portable local exports.
+        <p className="text-base-content/55 mt-2 text-sm">
+          Independent open-source software for inspectable EEG acquisition, quality control,
+          metrics, and portable local exports.
         </p>
       </div>
-      <nav aria-label="Footer navigation">
-        <a href={GITHUB_URL} target="_blank" rel="noreferrer">
+      <nav aria-label="Footer navigation" className="flex gap-5 text-sm font-semibold">
+        <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="hover:text-primary">
           Source
         </a>
         <a
           href={`${GITHUB_URL}/tree/master/packages/libs/python/neurablecore`}
           target="_blank"
-          rel="noreferrer">
+          rel="noreferrer"
+          className="hover:text-primary"
+        >
           Python core
         </a>
-        <a href={`${GITHUB_URL}/tree/master/docs`} target="_blank" rel="noreferrer">
+        <a
+          href={`${GITHUB_URL}/tree/master/docs`}
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-primary"
+        >
           Research notes
         </a>
       </nav>

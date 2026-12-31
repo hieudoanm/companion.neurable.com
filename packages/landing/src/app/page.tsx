@@ -80,10 +80,22 @@ const pipeline = [
 ] as const;
 
 const architecture = [
-  ['Acquisition boundary', 'Synthetic, replay, LSL, or future BLE sources implement the same non-blocking read() contract.'],
-  ['Scientific core', 'NumPy signal processing is pure Python, testable, and independent of rendering or transport code.'],
-  ['Hardware realism', 'Design notes account for embedded C/C++, ARM-class processors, Bluetooth SoCs, biopotential ADCs, memory, power, and timing constraints.'],
-  ['Security posture', 'Cloud/API additions must preserve IAM, least privilege, deletion rights, auditability, and privacy review rather than treating compliance as an afterthought.'],
+  [
+    'Acquisition boundary',
+    'Synthetic, replay, LSL, or future BLE sources implement the same non-blocking read() contract.',
+  ],
+  [
+    'Scientific core',
+    'NumPy signal processing is pure Python, testable, and independent of rendering or transport code.',
+  ],
+  [
+    'Hardware realism',
+    'Design notes account for embedded C/C++, ARM-class processors, Bluetooth SoCs, biopotential ADCs, memory, power, and timing constraints.',
+  ],
+  [
+    'Security posture',
+    'Cloud/API additions must preserve IAM, least privilege, deletion rights, auditability, and privacy review rather than treating compliance as an afterthought.',
+  ],
 ] as const;
 
 const roadmap = [
@@ -106,129 +118,184 @@ const roadmap = [
 
 const SignalVisual: FC = () => (
   <div className="device-visual" aria-label="Stylized headphone EEG session visualization">
-    <div className="device-toolbar">
-      <span />
-      <span />
-      <span />
-      <strong>live session</strong>
+    <div className="relative flex items-center gap-[7px] border-b border-white/10 px-[2px] pb-3.5 text-xs tracking-[0.08em] text-white/40 uppercase">
+      <span className="bg-error h-[9px] w-[9px] rounded-full" />
+      <span className="h-[9px] w-[9px] rounded-full bg-white/20" />
+      <span className="h-[9px] w-[9px] rounded-full bg-white/20" />
+      <strong className="ml-auto font-bold">live session</strong>
     </div>
-    <div className="module-panel" aria-hidden="true">
+    <div
+      className="module-panel relative mx-auto my-5 grid grid-cols-8 gap-2.5 rounded-3xl border border-white/10 bg-black/20 p-4"
+      aria-hidden="true"
+    >
       {Array.from({ length: 24 }, (_, index) => (
         <i key={index} className={index % 9 === 0 ? 'warn' : index % 13 === 0 ? 'idle' : ''} />
       ))}
     </div>
-    <div className="trace-stack">
+    <div className="relative grid gap-2.5">
       {[
         ['focus', 'M0 34 C30 12 48 42 78 24 S128 8 158 30 S210 48 240 25 S296 10 320 28', '72'],
         ['load', 'M0 29 C28 35 45 13 73 20 S125 41 157 29 S202 8 236 24 S282 40 320 20', '48'],
-        ['alpha peak', 'M0 25 L20 19 L38 33 L57 14 L76 38 L96 21 L118 28 L140 15 L163 35 L188 23 L214 27 L238 11 L263 37 L289 18 L320 25', '10.2 Hz'],
+        [
+          'alpha peak',
+          'M0 25 L20 19 L38 33 L57 14 L76 38 L96 21 L118 28 L140 15 L163 35 L188 23 L214 27 L238 11 L263 37 L289 18 L320 25',
+          '10.2 Hz',
+        ],
       ].map(([label, path, value]) => (
-        <div className="trace-row" key={label}>
-          <span>{label} · {value}</span>
-          <svg viewBox="0 0 320 48" role="img" aria-hidden="true">
+        <div
+          className="trace-row grid grid-cols-[82px_1fr] items-center gap-3 rounded-2xl border border-white/10 bg-black/20 px-3 py-2"
+          key={label}
+        >
+          <span className="text-[0.72rem] font-bold tracking-[0.07em] text-white/40 uppercase">
+            {label} · {value}
+          </span>
+          <svg viewBox="0 0 320 48" role="img" aria-hidden="true" className="h-[42px] w-full">
             <path d={path} />
           </svg>
         </div>
       ))}
     </div>
-    <div className="visual-metrics">
-      <span><b>12</b> channels</span>
-      <span><b>500 Hz</b> sampling</span>
-      <span><b>local</b> export</span>
+    <div className="relative mt-3.5 grid grid-cols-3 gap-2.5">
+      <span className="rounded-xl bg-white/5 p-2.5 text-xs text-white/50">
+        <b className="block text-sm text-white/85">12</b> channels
+      </span>
+      <span className="rounded-xl bg-white/5 p-2.5 text-xs text-white/50">
+        <b className="block text-sm text-white/85">500 Hz</b> sampling
+      </span>
+      <span className="rounded-xl bg-white/5 p-2.5 text-xs text-white/50">
+        <b className="block text-sm text-white/85">local</b> export
+      </span>
     </div>
   </div>
 );
 
 const HomePage: FC = () => (
   <main>
-    <section className="hero">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow">Open · local-first · quality-aware</p>
-          <h1>A transparent companion for headphone EEG.</h1>
-          <p className="hero-lede">
-            Neurable Companion is an independent open-source workstation inspired by
-            the public Neurable One and Research Kit surface: 12-channel EEG,
-            500 Hz acquisition, check-ins, focus sessions, signal-quality gates,
-            portable exports, and interoperable research workflows.
+    <section className="relative overflow-hidden pt-24 pb-20">
+      <div className="mx-auto grid w-[min(1120px,calc(100%-40px))] items-center gap-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(380px,1.08fr)]">
+        <div className="max-lg:mb-10">
+          <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+            Open · local-first · quality-aware
           </p>
-          <div className="hero-actions">
-            <a className="button primary" href="#platform">
+          <h1 className="mb-6 max-w-3xl text-[clamp(3.1rem,7vw,6.4rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+            A transparent companion for headphone EEG.
+          </h1>
+          <p className="text-base-content/65 max-w-2xl text-lg">
+            Neurable Companion is an independent open-source workstation inspired by the public
+            Neurable One and Research Kit surface: 12-channel EEG, 500 Hz acquisition, check-ins,
+            focus sessions, signal-quality gates, portable exports, and interoperable research
+            workflows.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a className="btn btn-primary rounded-full px-5 font-bold" href="#platform">
               Explore the platform
             </a>
-            <a className="button secondary" href={GITHUB_URL} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-neutral rounded-full px-5 font-bold"
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
               View source
             </a>
           </div>
-          <dl className="hero-stats" aria-label="Project statistics">
-            <div><dt>12</dt><dd>EEG channels</dd></div>
-            <div><dt>500 Hz</dt><dd>target sampling</dd></div>
-            <div><dt>0</dt><dd>cloud accounts</dd></div>
+          <dl
+            className="border-base-content/10 mt-10 grid max-w-md grid-cols-3 gap-4 border-t pt-5"
+            aria-label="Project statistics"
+          >
+            <div>
+              <dt className="text-2xl font-extrabold tracking-tight">12</dt>
+              <dd className="text-base-content/45 m-0 text-sm">EEG channels</dd>
+            </div>
+            <div>
+              <dt className="text-2xl font-extrabold tracking-tight">500 Hz</dt>
+              <dd className="text-base-content/45 m-0 text-sm">target sampling</dd>
+            </div>
+            <div>
+              <dt className="text-2xl font-extrabold tracking-tight">0</dt>
+              <dd className="text-base-content/45 m-0 text-sm">cloud accounts</dd>
+            </div>
           </dl>
         </div>
         <SignalVisual />
       </div>
     </section>
 
-    <section className="disclaimer-strip">
-      <div className="container">
-        <strong>Independent project.</strong> Neurable Companion is not affiliated with or endorsed by Neurable.
-        It does not use proprietary Neurable algorithms, and its experimental metrics are not vendor-validated,
-        medical, diagnostic, or thought-decoding measurements.
+    <section className="border-error/25 bg-error/10 border-y py-4 text-sm">
+      <div className="mx-auto w-[min(1120px,calc(100%-40px))]">
+        <strong>Independent project.</strong> {independenceDisclaimer}
       </div>
     </section>
 
-    <section id="platform" className="section">
-      <div className="container">
-        <p className="eyebrow">Platform</p>
-        <div className="section-heading">
-          <h2>The consumer loop and research loop share one honest core.</h2>
+    <section id="platform" className="py-24">
+      <div className="mx-auto w-[min(1120px,calc(100%-40px))]">
+        <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+          Platform
+        </p>
+        <div className="mb-12 max-w-3xl">
+          <h2 className="mb-4 text-[clamp(2.1rem,4vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+            The consumer loop and research loop share one honest core.
+          </h2>
           <p>
             Public Neurable material describes check-ins, live focus sessions, audio feedback,
             longitudinal trends, raw research access, LSL streaming, and CSV recording. This project
             separates those product ideas into inspectable local components.
           </p>
         </div>
-        <div className="card-grid">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((feature) => (
-            <article className="feature-card" key={feature.title}>
-              <span>{feature.code}</span>
-              <h3>{feature.title}</h3>
-              <p>{feature.body}</p>
+            <article
+              className="border-base-content/10 from-base-content/8 to-base-content/3 rounded-3xl border bg-gradient-to-b p-6"
+              key={feature.title}
+            >
+              <span className="bg-primary/15 text-primary mb-3 inline-flex rounded-full px-2.5 py-1 text-xs font-bold">
+                {feature.code}
+              </span>
+              <h3 className="mb-2 text-lg font-bold">{feature.title}</h3>
+              <p className="text-base-content/60 text-sm">{feature.body}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section id="metrics" className="section section-alt">
-      <div className="container split">
+    <section id="metrics" className="bg-base-200/60 py-24">
+      <div className="mx-auto grid w-[min(1120px,calc(100%-40px))] gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(340px,1.05fr)]">
         <div>
-          <p className="eyebrow">Metrics</p>
-          <h2>Experimental indices with the calculation left visible.</h2>
-          <p className="section-copy">
-            Neurable Companion does not clone Brain Age, Brain Battery, Speed, or proprietary
-            vendor scores. It starts with conservative spectral primitives and clearly labelled
-            heuristics that can be suppressed when signal quality is weak.
+          <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+            Metrics
           </p>
-          <div className="metric-list">
+          <h2 className="mb-4 text-[clamp(2.1rem,4vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+            Experimental indices with the calculation left visible.
+          </h2>
+          <p className="text-base-content/65 max-w-2xl">
+            Neurable Companion does not clone Brain Age, Brain Battery, Speed, or proprietary vendor
+            scores. It starts with conservative spectral primitives and clearly labelled heuristics
+            that can be suppressed when signal quality is weak.
+          </p>
+          <div className="mt-8 grid gap-5">
             {metrics.map((metric) => (
-              <article key={metric.name}>
-                <h3>{metric.name}</h3>
-                <p>{metric.body}</p>
+              <article
+                key={metric.name}
+                className="border-base-content/10 bg-base-content/4 rounded-2xl border p-4"
+              >
+                <h3 className="mb-1 font-bold">{metric.name}</h3>
+                <p className="text-base-content/60 text-sm">{metric.body}</p>
               </article>
             ))}
           </div>
         </div>
-        <aside className="quality-card">
-          <span className="card-kicker">quality gate</span>
+        <aside className="border-base-content/10 from-base-content/8 to-base-content/3 rounded-3xl border bg-gradient-to-b p-7">
+          <span className="bg-error/15 text-error mb-4 inline-flex rounded-full px-3 py-1 text-xs font-bold tracking-widest uppercase">
+            quality gate
+          </span>
           <h3>A dash is better than a confident artifact.</h3>
           <p>
             Movement, chewing, talking, hair under the sensors, loose fit, charging state,
-            electrical interference, flatlines, and clipping can all invalidate a reading.
-            Metrics below the quality threshold are hidden rather than presented as fact.
+            electrical interference, flatlines, and clipping can all invalidate a reading. Metrics
+            below the quality threshold are hidden rather than presented as fact.
           </p>
-          <ul>
+          <ul className="text-base-content/70 mt-4 list-disc pl-5 text-sm">
             <li>flatline and disconnect detection</li>
             <li>high-amplitude transient rules</li>
             <li>peak-to-peak channel diagnostics</li>
@@ -238,51 +305,73 @@ const HomePage: FC = () => (
       </div>
     </section>
 
-    <section id="pipeline" className="section">
-      <div className="container">
-        <p className="eyebrow">Pipeline</p>
-        <div className="section-heading">
-          <h2>From acquisition boundary to portable evidence.</h2>
+    <section id="pipeline" className="py-24">
+      <div className="mx-auto w-[min(1120px,calc(100%-40px))]">
+        <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+          Pipeline
+        </p>
+        <div className="mb-12 max-w-3xl">
+          <h2 className="mb-4 text-[clamp(2.1rem,4vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+            From acquisition boundary to portable evidence.
+          </h2>
           <p>
-            The implementation is shaped like a research tool first: small contracts,
-            deterministic test data, pure signal processing, and explicit provenance.
+            The implementation is shaped like a research tool first: small contracts, deterministic
+            test data, pure signal processing, and explicit provenance.
           </p>
         </div>
-        <div className="pipeline-grid">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {pipeline.map((item) => (
-            <article key={item.step}>
-              <span>{item.step}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
+            <article
+              key={item.step}
+              className="border-base-content/10 from-base-content/8 to-base-content/3 rounded-3xl border bg-gradient-to-b p-5"
+            >
+              <span className="bg-primary/15 text-primary mb-2 inline-flex rounded-full px-2.5 py-1 text-xs font-bold tracking-widest uppercase">
+                {item.step}
+              </span>
+              <h3 className="mb-2 text-lg font-bold">{item.title}</h3>
+              <p className="text-base-content/60 text-sm">{item.body}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section id="architecture" className="section section-alt">
-      <div className="container split">
+    <section id="architecture" className="bg-base-200/60 py-24">
+      <div className="mx-auto grid w-[min(1120px,calc(100%-40px))] gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(340px,1.05fr)]">
         <div>
-          <p className="eyebrow">Architecture</p>
-          <h2>Informed by the engineering constraints behind wearable neurotechnology.</h2>
-          <p className="section-copy">
-            Public Neurable roles point to embedded C/C++, ARM microcontrollers, Bluetooth SoCs,
-            biopotential ADCs, DSP pipelines, Python/Bash validation, cloud security, privacy,
-            and compliance. The companion architecture keeps those constraints visible instead
-            of hiding them behind a demo UI.
+          <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+            Architecture
           </p>
-          <div className="architecture-list">
+          <h2 className="mb-4 text-[clamp(2.1rem,4vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+            Informed by the engineering constraints behind wearable neurotechnology.
+          </h2>
+          <p className="text-base-content/65 max-w-2xl">
+            Public Neurable roles point to embedded C/C++, ARM microcontrollers, Bluetooth SoCs,
+            biopotential ADCs, DSP pipelines, Python/Bash validation, cloud security, privacy, and
+            compliance. The companion architecture keeps those constraints visible instead of hiding
+            them behind a demo UI.
+          </p>
+          <div className="mt-8 grid gap-5">
             {architecture.map(([title, body]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{body}</p>
+              <article
+                key={title}
+                className="border-base-content/10 bg-base-content/4 rounded-2xl border p-4"
+              >
+                <h3 className="mb-1 font-bold">{title}</h3>
+                <p className="text-base-content/60 text-sm">{body}</p>
               </article>
             ))}
           </div>
         </div>
-        <div className="terminal-card" aria-label="Python core commands">
-          <div className="terminal-title">neurablecore</div>
-          <pre><code>{`cd packages/apps/cross/qt
+        <div
+          className="border-base-content/10 self-start overflow-hidden rounded-3xl border bg-[#060809]"
+          aria-label="Python core commands"
+        >
+          <div className="border-b border-white/10 px-4 py-3 text-xs font-bold tracking-widest text-white/40 uppercase">
+            neurablecore
+          </div>
+          <pre>
+            <code>{`cd packages/apps/cross/qt
 uv sync --python 3.12 --group dev
 uv run pytest
 uv run ruff check .
@@ -294,71 +383,116 @@ uv sync --group dev
 uv run pytest
 uv run neurable-companion simulate \
   --seconds 10 \
-  --output /tmp/neurable-session.csv`}</code></pre>
-          <a href={CORE_URL} target="_blank" rel="noreferrer">Inspect the scientific core</a>
+  --output /tmp/neurable-session.csv`}</code>
+          </pre>
+          <a href={CORE_URL} target="_blank" rel="noreferrer">
+            Inspect the scientific core
+          </a>
         </div>
       </div>
     </section>
 
-    <section className="section">
-      <div className="container split science-split">
+    <section className="py-24">
+      <div className="mx-auto grid w-[min(1120px,calc(100%-40px))] gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(340px,1.05fr)]">
         <div>
-          <p className="eyebrow">Scientific guardrails</p>
-          <h2>Useful software signals, carefully bounded claims.</h2>
-          <p className="section-copy">
-            EEG can reflect broad brain-state dynamics, but coarse spectral ratios are not a
-            measure of thoughts, words, images, intelligence, clinical state, or productivity.
-            This project treats uncertainty and missing data as first-class output.
+          <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+            Scientific guardrails
           </p>
-          <a className="text-link" href={RESEARCH_URL} target="_blank" rel="noreferrer">
+          <h2 className="mb-4 text-[clamp(2.1rem,4vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+            Useful software signals, carefully bounded claims.
+          </h2>
+          <p className="text-base-content/65 max-w-2xl">
+            EEG can reflect broad brain-state dynamics, but coarse spectral ratios are not a measure
+            of thoughts, words, images, intelligence, clinical state, or productivity. This project
+            treats uncertainty and missing data as first-class output.
+          </p>
+          <a
+            className="text-primary mt-4 inline-block font-semibold hover:underline"
+            href={RESEARCH_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
             Read the public-source research notes
           </a>
         </div>
-        <ul className="guardrail-list">
-          <li>No thought decoding, emotion recognition, or semantic inference claims.</li>
-          <li>No medical, diagnostic, therapeutic, or cognitive-aging claims.</li>
-          <li>No claim of parity with proprietary Neurable algorithms or consumer metrics.</li>
-          <li>No hidden cloud synchronization, telemetry, or account dependency.</li>
-          <li>No visualization that implies cortical source localization from headphone sensors.</li>
+        <ul className="m-0 grid list-none gap-4 self-center p-0">
+          <li className="border-error/25 bg-error/8 rounded-xl border p-3.5 text-sm">
+            No thought decoding, emotion recognition, or semantic inference claims.
+          </li>
+          <li className="border-error/25 bg-error/8 rounded-xl border p-3.5 text-sm">
+            No medical, diagnostic, therapeutic, or cognitive-aging claims.
+          </li>
+          <li className="border-error/25 bg-error/8 rounded-xl border p-3.5 text-sm">
+            No claim of parity with proprietary Neurable algorithms or consumer metrics.
+          </li>
+          <li className="border-error/25 bg-error/8 rounded-xl border p-3.5 text-sm">
+            No hidden cloud synchronization, telemetry, or account dependency.
+          </li>
+          <li className="border-error/25 bg-error/8 rounded-xl border p-3.5 text-sm">
+            No visualization that implies cortical source localization from headphone sensors.
+          </li>
         </ul>
       </div>
     </section>
 
-    <section id="roadmap" className="section section-alt">
-      <div className="container">
-        <p className="eyebrow">Roadmap</p>
-        <div className="section-heading">
-          <h2>Honest status, explicit next steps.</h2>
+    <section id="roadmap" className="bg-base-200/60 py-24">
+      <div className="mx-auto w-[min(1120px,calc(100%-40px))]">
+        <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+          Roadmap
+        </p>
+        <div className="mb-12 max-w-3xl">
+          <h2 className="mb-4 text-[clamp(2.1rem,4vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+            Honest status, explicit next steps.
+          </h2>
           <p>
             The repository contains a working foundation. Hardware support and stronger
             interpretation come only after validation against real acquisition behavior.
           </p>
         </div>
-        <div className="roadmap-grid">
+        <div className="grid gap-5 md:grid-cols-3">
           {roadmap.map((item) => (
-            <article key={item.phase}>
-              <span>{item.phase}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
+            <article
+              key={item.phase}
+              className="border-base-content/10 from-base-content/8 to-base-content/3 rounded-3xl border bg-gradient-to-b p-6"
+            >
+              <span className="bg-primary/15 text-primary mb-2 inline-flex rounded-full px-2.5 py-1 text-xs font-bold tracking-widest uppercase">
+                {item.phase}
+              </span>
+              <h3 className="mb-2 text-lg font-bold">{item.title}</h3>
+              <p className="text-base-content/60 text-sm">{item.body}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section className="final-cta">
-      <div className="container">
-        <p className="eyebrow">Build in public</p>
-        <h2>Open the signal. Own the data. Question the metric.</h2>
-        <p>
-          Start with the local scientific core, inspect the exports, and help shape a
-          companion that treats trust as part of the product.
+    <section className="py-28 text-center">
+      <div className="mx-auto w-[min(1120px,calc(100%-40px))]">
+        <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+          Build in public
         </p>
-        <div className="hero-actions">
-          <a className="button primary" href={CORE_URL} target="_blank" rel="noreferrer">
+        <h2 className="mb-4 text-[clamp(2.1rem,4vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+          Open the signal. Own the data. Question the metric.
+        </h2>
+        <p>
+          Start with the local scientific core, inspect the exports, and help shape a companion that
+          treats trust as part of the product.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            className="btn btn-primary rounded-full px-5 font-bold"
+            href={CORE_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
             Explore neurablecore
           </a>
-          <a className="button secondary" href={GITHUB_URL} target="_blank" rel="noreferrer">
+          <a
+            className="btn btn-neutral rounded-full px-5 font-bold"
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
             Follow the repository
           </a>
         </div>
@@ -366,5 +500,8 @@ uv run neurable-companion simulate \
     </section>
   </main>
 );
+
+const independenceDisclaimer =
+  'Neurable Companion is not affiliated with or endorsed by Neurable. It does not use proprietary Neurable algorithms, and its experimental metrics are not vendor-validated, medical, diagnostic, or thought-decoding measurements.';
 
 export default HomePage;
