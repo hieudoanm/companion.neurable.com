@@ -1,0 +1,29 @@
+{
+  "name": "@neurable-companion/workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Neurable Companion — open local-first EEG companion and research workstation",
+  "license": "MIT",
+  "author": {
+    "name": "hieudoanm",
+    "url": "https://hieudoanm.github.io"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @neurable-companion/landing dev",
+    "build": "pnpm --filter @neurable-companion/landing build",
+    "lint": "pnpm --filter @neurable-companion/landing lint",
+    "test": "pnpm --filter @neurable-companion/landing test",
+    "typecheck": "pnpm --filter @neurable-companion/landing typecheck",
+    "test:python": "cd packages/libs/python/neurablecore && uv run pytest",
+    "test:qt": "cd packages/apps/cross/qt && uv run pytest",
+    "lint:qt": "cd packages/apps/cross/qt && uv run ruff check .",
+    "format:qt": "cd packages/apps/cross/qt && uv run ruff format --check .",
+    "smoke:qt": "cd packages/apps/cross/qt && QT_QPA_PLATFORM=offscreen uv run python -m neurable_companion --smoke",
+    "lint:python": "cd packages/libs/python/neurablecore && uv run ruff check .",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:python && pnpm lint:python && pnpm test:qt && pnpm lint:qt && pnpm format:qt && pnpm smoke:qt"
+  }
+}

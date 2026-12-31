@@ -1,0 +1,1 @@
+"""Neurable Companion desktop application."""

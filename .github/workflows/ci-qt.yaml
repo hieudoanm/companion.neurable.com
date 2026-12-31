@@ -1,0 +1,85 @@
+name: CI — Qt Desktop
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: ['master']
+    paths:
+      - 'packages/apps/cross/qt/**'
+      - 'packages/libs/python/neurablecore/**'
+      - '.github/workflows/ci-qt.yaml'
+  pull_request:
+    paths:
+      - 'packages/apps/cross/qt/**'
+      - 'packages/libs/python/neurablecore/**'
+      - '.github/workflows/ci-qt.yaml'
+  workflow_dispatch:
+
+concurrency:
+  group: qt-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Lint, format, test, and smoke
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: uv
+
+      - name: Setup Python
+        run: uv python install 3.12
+
+      - name: Install Linux Qt runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            fonts-liberation \
+            libegl1 \
+            libgl1 \
+            libxkbcommon-x11-0 \
+            libxcb-cursor0
+
+      - name: Install dependencies
+        working-directory: packages/apps/cross/qt
+        run: uv sync --group dev
+
+      - name: Ruff lint
+        working-directory: packages/apps/cross/qt
+        run: uv run ruff check .
+
+      - name: Ruff format check
+        working-directory: packages/apps/cross/qt
+        run: uv run ruff format --check .
+
+      - name: Run tests offscreen
+        working-directory: packages/apps/cross/qt
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: uv run pytest
+
+      - name: Run application smoke test
+        working-directory: packages/apps/cross/qt
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: uv run python -m neurable_companion --smoke
+
+      - name: Capture screenshot gallery
+        working-directory: packages/apps/cross/qt
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: uv run python scripts/capture_screenshots.py --output-dir /tmp/neurable-companion-screenshots
+
+      - name: Upload screenshot gallery
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: neurable-companion-screenshots
+          path: /tmp/neurable-companion-screenshots/*.png
+          if-no-files-found: error

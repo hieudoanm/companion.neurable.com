@@ -1,0 +1,13 @@
+import type { NextConfig } from 'next';
+
+const NODE_ENV = process.env.NODE_ENV ?? 'development';
+
+const nextConfig: NextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  basePath: NODE_ENV === 'production' ? '/companion.neurable.com' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/companion.neurable.com' : '',
+  images: { unoptimized: true },
+};
+
+export default nextConfig;

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.mypy_cache/
+.pyright/
+
+# Local data and generated outputs
+/data/
+/artifacts/
+.cache/
+*.csv
+*.npz
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+
+# Node / pnpm / Next.js
+node_modules/
+dist/
+coverage/
+out/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Test artifacts and logs
+test-results/
+playwright-report/
+*.log
+
+# OS files
+Thumbs.db

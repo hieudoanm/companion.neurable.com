@@ -1,0 +1,43 @@
+[project]
+name = "neurable-companion"
+version = "0.1.0"
+description = "Neurable Companion — local-first 12-channel headphone EEG workstation"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "PySide6==6.12.1",
+    "numpy==2.6.0",
+    "neurablecore",
+]
+
+[project.scripts]
+neurable-companion-qt = "neurable_companion.__main__:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/neurable_companion"]
+
+[tool.uv.sources]
+neurablecore = { path = "../../../libs/python/neurablecore", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-qt==4.5.0",
+    "ruff==0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,5 @@
+packages:
+  - 'packages/landing'
+
+overrides:
+  electron-to-chromium: 1.5.515
