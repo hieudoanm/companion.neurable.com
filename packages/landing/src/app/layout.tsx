@@ -6,6 +6,29 @@ import './globals.css';
 
 const SITE_URL = 'https://hieudoanm.github.io/companion.neurable.com/';
 
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'Neurable Companion',
+      url: 'https://hieudoanm.github.io/companion.neurable.com/',
+      description:
+        'Neurable Companion is an independent open-source local-first EEG companion and research workstation inspired by public Neurable One and Research Kit capabilities.',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Neurable Companion',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any',
+      description:
+        'Neurable Companion is an independent open-source local-first EEG companion and research workstation inspired by public Neurable One and Research Kit capabilities.',
+      url: 'https://hieudoanm.github.io/companion.neurable.com/',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Neurable Companion — Local-first 12-channel EEG workstation',
@@ -42,6 +65,10 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
       <Navbar />
       {children}
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+      />
     </body>
   </html>
 );

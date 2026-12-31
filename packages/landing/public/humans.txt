@@ -1,0 +1,9 @@
+/* TEAM */
+Project: Neurable Companion
+Site: https://hieudoanm.github.io/companion.neurable.com/
+Source: https://github.com/hieudoanm/companion.neurable.com
+
+/* SITE */
+Last update: 2026/02/24
+Language: English
+Doctype: HTML5
