@@ -8,14 +8,14 @@ Neurable Companion is independent community software. It is **not affiliated wit
 
 ## Product direction
 
-| Public Neurable capability | Neurable Companion implementation direction | Status |
-| --- | --- | --- |
-| Neurable One focus sessions | Local session recorder with live focus-style heuristic, signal quality, annotations, and session review | Foundation |
-| One-minute brain check-in | Reproducible resting-state summary with alpha peak, band power, quality gates, and trend export | Foundation |
-| Research Kit raw EEG | Hardware-neutral 12-channel 500 Hz acquisition boundary, synthetic stream, CSV export, future LSL/BLE adapters | Foundation |
-| Consumer app trends | Local longitudinal store and open exports rather than an account-bound cloud | Planned |
-| Audio feedback | Open session event model that can trigger local sounds or external automation when attention dips | Planned |
-| Desktop research software | Cross-platform PySide6/QML workstation UI using the same Python scientific core | Implemented foundation |
+| Public Neurable capability  | Neurable Companion implementation direction                                                                    | Status                 |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Neurable One focus sessions | Local session recorder with live focus-style heuristic, signal quality, annotations, and session review        | Foundation             |
+| One-minute brain check-in   | Reproducible resting-state summary with alpha peak, band power, quality gates, and trend export                | Foundation             |
+| Research Kit raw EEG        | Hardware-neutral 12-channel 500 Hz acquisition boundary, synthetic stream, CSV export, future LSL/BLE adapters | Foundation             |
+| Consumer app trends         | Local longitudinal store and open exports rather than an account-bound cloud                                   | Planned                |
+| Audio feedback              | Open session event model that can trigger local sounds or external automation when attention dips              | Planned                |
+| Desktop research software   | Cross-platform PySide6/QML workstation UI using the same Python scientific core                                | Implemented foundation |
 
 ## Repository layout
 
@@ -47,7 +47,6 @@ pnpm test
 pnpm build
 ```
 
-
 ### Desktop companion
 
 ```bash
@@ -75,7 +74,6 @@ uv run neurable-companion simulate --seconds 2 --output /tmp/neurable-session.cs
 ```
 
 The simulator emits a deterministic 12-channel, 500 Hz, Neurable-One-shaped synthetic EEG stream. It is intended for development and testing only; it is not a biological signal and must not be interpreted as a cognitive measurement.
-
 
 ## Visual references
 
