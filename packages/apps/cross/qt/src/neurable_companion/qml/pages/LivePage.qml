@@ -126,7 +126,7 @@ RowLayout {
 
         Panel {
             Layout.fillWidth: true
-            Layout.preferredHeight: 218
+            Layout.preferredHeight: 208
 
             ColumnLayout {
                 anchors.fill: parent
@@ -139,11 +139,11 @@ RowLayout {
 
                 GridLayout {
                     Layout.fillWidth: true
-                    columns: 2
+                    columns: 3
                     columnSpacing: 8
                     rowSpacing: 8
                     Repeater {
-                        model: ["Work", "Study", "Creative", "Other"]
+                        model: ["Work", "Study", "Creative", "Entertainment", "Other"]
                         delegate: Rectangle {
                             required property var modelData
                             Layout.fillWidth: true
@@ -187,7 +187,7 @@ RowLayout {
 
         Panel {
             Layout.fillWidth: true
-            Layout.preferredHeight: 204
+            Layout.preferredHeight: 190
 
             ColumnLayout {
                 anchors.fill: parent
@@ -213,6 +213,55 @@ RowLayout {
 
         Panel {
             Layout.fillWidth: true
+            Layout.preferredHeight: 108
+            Layout.maximumHeight: 108
+            Layout.minimumHeight: 108
+
+            ColumnLayout {
+                anchors.fill: parent
+                spacing: 7
+                Column {
+                    Layout.fillWidth: true
+                    Text { text: "Session notes"; color: theme.text; font.pixelSize: 14; font.weight: Font.DemiBold }
+                    Text { text: "Plain-text notes exported with the local archive"; color: theme.textMuted; font.pixelSize: 10 }
+                }
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    radius: 8
+                    color: theme.surfaceAlt
+                    border.width: 1
+                    border.color: notesInput.activeFocus ? theme.accent : theme.border
+                    TextEdit {
+                        id: notesInput
+                        anchors.fill: parent
+                        anchors.margins: 8
+                        color: theme.text
+                        font.pixelSize: 11
+                        wrapMode: TextEdit.Wrap
+                        selectByMouse: true
+                        text: session.sessionNotes
+                        onTextChanged: session.setSessionNotes(text)
+                        Connections {
+                            target: session
+                            function onNotesChanged() {
+                                if (notesInput.text !== session.sessionNotes)
+                                    notesInput.text = session.sessionNotes
+                            }
+                        }
+                        Text {
+                            visible: !notesInput.text
+                            text: "Fit, task context, artifacts, or observations…"
+                            color: theme.textMuted
+                            font.pixelSize: 11
+                        }
+                    }
+                }
+            }
+        }
+
+        Panel {
+            Layout.fillWidth: true
             Layout.fillHeight: true
 
             ColumnLayout {
@@ -221,10 +270,52 @@ RowLayout {
                 Text { text: "Markers"; color: theme.text; font.pixelSize: 14; font.weight: Font.DemiBold }
                 RowLayout {
                     Layout.fillWidth: true
+                    spacing: 7
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 30
+                        radius: 7
+                        color: theme.surfaceAlt
+                        border.width: 1
+                        border.color: markerInput.activeFocus ? theme.accent : theme.border
+                        TextInput {
+                            id: markerInput
+                            anchors.fill: parent
+                            anchors.leftMargin: 8
+                            anchors.rightMargin: 8
+                            verticalAlignment: TextInput.AlignVCenter
+                            color: theme.text
+                            font.pixelSize: 10
+                            clip: true
+                            selectByMouse: true
+                            Keys.onReturnPressed: addMarkerButton.clicked()
+                            Keys.onEnterPressed: addMarkerButton.clicked()
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: !markerInput.text
+                                text: "Custom marker"
+                                color: theme.textMuted
+                                font.pixelSize: 10
+                            }
+                        }
+                    }
+                    ActionButton {
+                        id: addMarkerButton
+                        Layout.preferredWidth: 48
+                        compact: true
+                        text: "Add"
+                        onClicked: {
+                            session.addMarker(markerInput.text)
+                            markerInput.text = ""
+                        }
+                    }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
                     spacing: 8
                     ActionButton { Layout.fillWidth: true; compact: true; text: "Noise"; onClicked: session.addMarker("noise") }
                     ActionButton { Layout.fillWidth: true; compact: true; text: "Movement"; onClicked: session.addMarker("movement") }
-                    ActionButton { Layout.fillWidth: true; compact: true; text: "Note"; onClicked: session.addMarker("note") }
+                    ActionButton { Layout.fillWidth: true; compact: true; text: "Rest"; onClicked: session.addMarker("rest") }
                 }
                 EventTimeline {
                     Layout.fillWidth: true

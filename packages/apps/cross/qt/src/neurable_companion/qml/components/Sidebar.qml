@@ -50,7 +50,8 @@ Rectangle {
                 { label: "Live session", index: 0 },
                 { label: "Analysis", index: 1 },
                 { label: "Quality", index: 2 },
-                { label: "Settings", index: 3 }
+                { label: "Review", index: 3 },
+                { label: "Settings", index: 4 }
             ]
             delegate: Rectangle {
                 required property var modelData
@@ -103,7 +104,7 @@ Rectangle {
                 Text { text: "Acquisition"; color: theme.text; font.pixelSize: 12; font.weight: Font.DemiBold }
                 Text {
                     width: parent.width
-                    text: session.sourceKind === "lsl" ? "LSL inlet · research interoperability" : "Synthetic hardware-free telemetry"
+                    text: session.sourceKind === "lsl" ? "LSL inlet · research interoperability" : (session.sourceKind === "replay" ? "CSV replay · local archive" : "Synthetic hardware-free telemetry")
                     color: theme.textMuted
                     font.pixelSize: 11
                     wrapMode: Text.WordWrap

@@ -53,3 +53,42 @@ def channel_quality_model(
             state = "ok"
         model.append({"name": name, "peakToPeak": ptp, "state": state})
     return model
+
+
+def time_channel_heatmap(window: np.ndarray, *, columns: int = 64) -> list[list[float]]:
+    """Reduce a channel-major raw window into a bounded amplitude heatmap."""
+    data = np.asarray(window, dtype=np.float32)
+    if data.ndim != 2 or data.shape[0] == 0 or data.shape[1] < 2:
+        return []
+    columns = max(4, min(columns, data.shape[1]))
+    edges = np.linspace(0, data.shape[1], columns + 1).astype(int)
+    rows: list[list[float]] = []
+    for row in data:
+        values = []
+        for index in range(columns):
+            start, end = int(edges[index]), int(edges[index + 1])
+            segment = row[start:max(end, start + 1)]
+            values.append(float(np.sqrt(np.mean(segment**2))))
+        scale = max(float(np.percentile(values, 90)), 1e-6)
+        rows.append([float(np.clip(value / scale, 0.0, 1.0)) for value in values])
+    return rows
+
+
+def band_power_heatmap(
+    channel_band_power: dict[str, dict[str, float]],
+    bands: tuple[str, ...] = ("delta", "theta", "alpha", "beta", "gamma"),
+) -> list[list[float]]:
+    """Normalize per-channel band power into rows suitable for a QML heatmap."""
+    rows: list[list[float]] = []
+    for band in bands:
+        values = [float(value) for value in channel_band_power.get(band, {}).values()]
+        if not values:
+            continue
+        high = max(values)
+        low = min(values)
+        span = high - low
+        if span <= 1e-9:
+            rows.append([0.5 for _ in values])
+        else:
+            rows.append([float((value - low) / span) for value in values])
+    return rows

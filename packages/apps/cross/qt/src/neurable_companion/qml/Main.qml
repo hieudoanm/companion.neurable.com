@@ -140,6 +140,7 @@ ApplicationWindow {
                 LivePage {}
                 AnalysisPage {}
                 QualityPage {}
+                ReviewPage {}
                 SettingsPage {}
             }
 
