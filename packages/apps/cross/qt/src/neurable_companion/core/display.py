@@ -67,7 +67,7 @@ def time_channel_heatmap(window: np.ndarray, *, columns: int = 64) -> list[list[
         values = []
         for index in range(columns):
             start, end = int(edges[index]), int(edges[index + 1])
-            segment = row[start:max(end, start + 1)]
+            segment = row[start : max(end, start + 1)]
             values.append(float(np.sqrt(np.mean(segment**2))))
         scale = max(float(np.percentile(values, 90)), 1e-6)
         rows.append([float(np.clip(value / scale, 0.0, 1.0)) for value in values])

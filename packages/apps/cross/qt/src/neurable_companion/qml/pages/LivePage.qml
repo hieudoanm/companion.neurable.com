@@ -21,7 +21,7 @@ RowLayout {
             MetricCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                label: "Focus heuristic"
+                label: "Focus"
                 value: session.focus
                 valueText: session.reportable ? "" : "—"
                 detail: session.reportable ? "experimental spectral ratio" : "waiting for clean signal"
@@ -30,7 +30,7 @@ RowLayout {
             MetricCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                label: "Load heuristic"
+                label: "Load"
                 value: session.load
                 valueText: session.reportable ? "" : "—"
                 detail: session.reportable ? "transparent theta/gamma ratio" : "quality gate active"
@@ -39,7 +39,7 @@ RowLayout {
             MetricCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                label: "Sleepiness heuristic"
+                label: "Sleepiness"
                 value: session.sleepiness
                 valueText: session.reportable ? "" : "—"
                 detail: "closed-eye confound applies"
@@ -48,7 +48,7 @@ RowLayout {
             MetricCard {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                label: "Signal quality"
+                label: "Quality"
                 value: session.qualityScore
                 detail: session.reportable ? "reportable window" : "insufficient clean data"
                 meterColor: session.qualityScore >= 55 ? theme.success : theme.error

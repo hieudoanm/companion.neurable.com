@@ -30,6 +30,8 @@ const requiredPhrases = [
   'not vendor-validated',
   'packages/libs/python/neurablecore',
   'packages/apps/cross/qt',
+  'live-replay-dark.png',
+  'review-checkin-dark.png',
 ];
 
 for (const phrase of requiredPhrases) {

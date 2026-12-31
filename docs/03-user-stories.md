@@ -10,8 +10,8 @@ markers, export the session, and compare screenshots with the documented demo.
 
 As a headphone-EEG operator, I can choose Work/Study/Creative/Entertainment/
 Other, start a session, watch quality first, inspect focus/load/sleepiness only
-when reportable, run a check-in, write notes, add markers, and export an archive
-I control.
+when reportable, choose an optional duration target, run a check-in, write notes,
+add markers, receive an explicit completion event, and export an archive I control.
 
 ## Research replay
 
@@ -28,8 +28,9 @@ Neurable hardware support.
 ## Longitudinal self-review
 
 As a returning user, I can open the Review page, see previous local sessions,
-inspect quality and session type, compare the latest reportable check-in with my
-own prior baseline, and delete files externally if I choose.
+inspect quality and session type, review 7/30/90-day local summaries, compare
+the latest reportable check-in with my own prior baseline, and delete files
+externally if I choose.
 
 ## Artifact recovery
 

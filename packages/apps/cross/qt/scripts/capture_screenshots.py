@@ -47,6 +47,7 @@ COMPACT_CAPTURES = [
     (0, "dark", "live-compact-dark.png"),
     (1, "light", "analysis-compact-light.png"),
     (2, "dark", "quality-compact-dark.png"),
+    (2, "light", "quality-compact-light.png"),
     (3, "light", "review-compact-light.png"),
     (4, "dark", "settings-compact-dark.png"),
 ]
@@ -220,6 +221,7 @@ def capture_screenshots(output_dir: Path) -> list[Path]:
         session.start()  # type: ignore[attr-defined]
         pump(app, 1100)
         session.setSessionType("Study")  # type: ignore[attr-defined]
+        session.setSessionTargetMinutes(15.0)  # type: ignore[attr-defined]
         session.setSessionNotes("Demo session: adjusted fit, resting baseline, then task onset.")  # type: ignore[attr-defined]
         session.addMarker("rest baseline")  # type: ignore[attr-defined]
         pump(app, 1050)

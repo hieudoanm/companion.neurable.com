@@ -47,7 +47,7 @@ RowLayout {
                 ColumnLayout {
                     anchors.fill: parent
                     spacing: 8
-                    Text { text: "Load trajectory"; color: theme.text; font.pixelSize: 13; font.weight: Font.DemiBold }
+                    RowLayout { Layout.fillWidth: true; Text { text: "Load trajectory"; color: theme.text; font.pixelSize: 13; font.weight: Font.DemiBold } Item { Layout.fillWidth: true } Text { text: session.reportable ? "reportable" : "gated"; color: session.reportable ? theme.success : theme.warning; font.pixelSize: 10 } }
                     TrendChart { Layout.fillWidth: true; Layout.fillHeight: true; values: session.loadTrend; lineColor: theme.violet }
                 }
             }
@@ -58,7 +58,7 @@ RowLayout {
                 ColumnLayout {
                     anchors.fill: parent
                     spacing: 8
-                    Text { text: "Sleepiness trajectory"; color: theme.text; font.pixelSize: 13; font.weight: Font.DemiBold }
+                    RowLayout { Layout.fillWidth: true; Text { text: "Sleepiness trajectory"; color: theme.text; font.pixelSize: 13; font.weight: Font.DemiBold } Item { Layout.fillWidth: true } Text { text: session.reportable ? "reportable" : "gated"; color: session.reportable ? theme.success : theme.warning; font.pixelSize: 10 } }
                     TrendChart { Layout.fillWidth: true; Layout.fillHeight: true; values: session.sleepinessTrend; lineColor: theme.warning }
                 }
             }

@@ -33,9 +33,7 @@ def read_samples_csv(
             raise ValueError("CSV file is empty") from exc
         expected_header = ["time_s", *channel_names]
         if header != expected_header:
-            raise ValueError(
-                "CSV header mismatch; expected " + ",".join(expected_header)
-            )
+            raise ValueError("CSV header mismatch; expected " + ",".join(expected_header))
 
         rows: list[list[float]] = []
         times: list[float] = []

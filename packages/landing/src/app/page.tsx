@@ -18,12 +18,12 @@ const capabilities = [
   {
     code: '03',
     title: 'Focus session timeline',
-    body: 'Work, study, creative, and custom sessions combine elapsed time, annotations, experimental focus-style trends, and completion events.',
+    body: 'Work, study, creative, entertainment, and other sessions combine elapsed time, optional duration targets, notes, custom markers, experimental focus-style trends, and completion events.',
   },
   {
     code: '04',
     title: 'Research-shaped export',
-    body: 'The core writes timestamped CSV samples, JSON metrics, and session manifests that can be inspected or reproduced without an account.',
+    body: 'The core writes timestamped CSV samples, metrics, events, notes, check-ins, and session manifests that can be inspected, replayed, or reproduced without an account.',
   },
   {
     code: '05',
@@ -102,18 +102,31 @@ const roadmap = [
   {
     phase: 'Now',
     title: 'Open foundation',
-    body: 'Static product site, deterministic 12-channel 500 Hz simulator, PySide6 desktop workstation, quality gates, spectral metrics, CSV/JSON export, CLI, tests, and screenshot validation.',
+    body: 'Static product site, deterministic 12-channel 500 Hz simulator, PySide6 desktop workstation, CSV replay, session notes, archive review, personal baselines, 7/30/90-day local trends, session targets, heatmaps, quality gates, export, CLI, tests, and demo screenshots.',
   },
   {
     phase: 'Next',
     title: 'Companion interface',
-    body: 'Deepen the desktop companion with richer check-in review, session notes, replay fixtures, longitudinal stores, and hardware-adapter documentation.',
+    body: 'Harden interoperability with LSL fixtures, channel mapping, replay diagnostics, import previews, optional metric outlets, and notebook-friendly examples.',
   },
   {
     phase: 'Then',
     title: 'Interoperable research workflows',
-    body: 'LSL input/output validation, replay fixtures, notebook examples, personal baselines, longitudinal stores, and hardware-adapter documentation.',
+    body: 'Evaluate documented hardware access only after protocol behavior, packet loss, clock drift, disconnects, charging state, and offline buffering can be tested honestly.',
   },
+] as const;
+
+const screenshotBase = `${GITHUB_URL}/blob/master/packages/apps/cross/qt/screenshots`;
+
+const demoShots = [
+  ['Live session', 'live-dark.png'],
+  ['Analysis heatmaps', 'analysis-dark.png'],
+  ['Artifact quality gate', 'quality-artifact-dark.png'],
+  ['Archive review', 'review-checkin-dark.png'],
+  ['CSV replay', 'live-replay-dark.png'],
+  ['Settings and sources', 'settings-dark.png'],
+  ['Compact layout', 'live-compact-dark.png'],
+  ['Light theme', 'analysis-light.png'],
 ] as const;
 
 const SignalVisual: FC = () => (
@@ -432,6 +445,41 @@ uv run neurable-companion simulate \
             No visualization that implies cortical source localization from headphone sensors.
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section id="demo" className="py-24">
+      <div className="mx-auto w-[min(1120px,calc(100%-40px))]">
+        <p className="text-primary mb-4 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] uppercase before:h-[7px] before:w-[7px] before:rounded-full before:bg-current before:shadow-[0_0_20px_currentColor] before:content-['']">
+          Demo evidence
+        </p>
+        <div className="mb-12 max-w-3xl">
+          <h2 className="mb-4 text-[clamp(2.1rem,4vw,3.7rem)] leading-[1.02] font-extrabold tracking-[-0.055em] text-balance">
+            Every application state has deterministic screenshots.
+          </h2>
+          <p>
+            The committed gallery covers Live, Analysis, Quality, Review, Settings, compact layouts,
+            replay, artifact, event-rich, check-in, dark, and light states. Regenerate it from the
+            Qt package rather than editing PNGs by hand.
+          </p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {demoShots.map(([label, file]) => (
+            <a
+              key={file}
+              className="border-base-content/10 from-base-content/8 to-base-content/3 hover:border-primary/50 rounded-3xl border bg-gradient-to-b p-5 transition-colors"
+              href={`${screenshotBase}/${file}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="bg-primary/15 text-primary mb-2 inline-flex rounded-full px-2.5 py-1 text-xs font-bold tracking-widest uppercase">
+                PNG
+              </span>
+              <h3 className="mb-2 text-lg font-bold">{label}</h3>
+              <p className="text-base-content/60 text-sm">Open generated demo screenshot</p>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
 

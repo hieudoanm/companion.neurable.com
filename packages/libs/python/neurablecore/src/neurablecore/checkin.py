@@ -37,9 +37,7 @@ def evaluate_check_in(samples: np.ndarray, config: StreamConfig) -> RestingCheck
     """Evaluate a sample-major resting-state capture."""
     data = np.asarray(samples, dtype=np.float32)
     if data.ndim != 2 or data.shape[1] != len(config.channels):
-        raise ValueError(
-            f"expected samples shaped (n, {len(config.channels)}), got {data.shape}"
-        )
+        raise ValueError(f"expected samples shaped (n, {len(config.channels)}), got {data.shape}")
     if data.shape[0] == 0:
         raise ValueError("check-in requires at least one sample")
 

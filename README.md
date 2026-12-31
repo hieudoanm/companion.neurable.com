@@ -13,7 +13,7 @@ Neurable Companion is independent community software. It is **not affiliated wit
 | Neurable One focus sessions | Local session recorder with live focus-style heuristic, signal quality, annotations, and session review        | Foundation             |
 | One-minute brain check-in   | Reproducible resting-state summary with alpha peak, band power, quality gates, and trend export                | Foundation             |
 | Research Kit raw EEG        | Hardware-neutral 12-channel 500 Hz acquisition boundary, synthetic stream, CSV export, future LSL/BLE adapters | Foundation             |
-| Consumer app trends         | Local longitudinal store and open exports rather than an account-bound cloud                                   | Planned                |
+| Consumer app trends         | Local archive inventory, personal baseline comparison, and open exports rather than an account-bound cloud     | Implemented foundation |
 | Audio feedback              | Open session event model that can trigger local sounds or external automation when attention dips              | Planned                |
 | Desktop research software   | Cross-platform PySide6/QML workstation UI using the same Python scientific core                                | Implemented foundation |
 
@@ -73,11 +73,11 @@ uv run ruff check .
 uv run neurable-companion simulate --seconds 2 --output /tmp/neurable-session.csv
 ```
 
-The simulator emits a deterministic 12-channel, 500 Hz, Neurable-One-shaped synthetic EEG stream. It is intended for development and testing only; it is not a biological signal and must not be interpreted as a cognitive measurement.
+The simulator emits a deterministic 12-channel, 500 Hz, Neurable-One-shaped synthetic EEG stream. It is intended for development and testing only; it is not a biological signal and must not be interpreted as a cognitive measurement. The desktop also replays validated companion CSV exports, archives explicit local sessions, compares check-ins against personal baselines, summarizes 7/30/90-day local trends, supports optional session-duration targets, renders time/channel and band-power heatmaps, and exports notes, events, metrics, and provenance as ordinary local files.
 
 ## Visual references
 
-Generated Qt desktop references live in [`packages/apps/cross/qt/screenshots/`](packages/apps/cross/qt/screenshots/). Regenerate them with:
+Generated Qt desktop references live in [`packages/apps/cross/qt/screenshots/`](packages/apps/cross/qt/screenshots/). The gallery covers Live, Analysis, Quality, Review, Settings, compact layouts, replay, artifact, event, check-in, dark, and light states. Regenerate it with:
 
 ```bash
 cd packages/apps/cross/qt

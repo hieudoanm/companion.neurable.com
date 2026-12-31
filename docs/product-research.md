@@ -82,7 +82,11 @@ Implemented now:
 - artifact/quality heuristics;
 - transparent focus/load/sleepiness-style indices labelled as experimental;
 - JSON/CSV session export and a CLI;
-- static landing site explaining scope, architecture, and guardrails.
+- validated CSV replay through the same acquisition boundary;
+- desktop session notes, marker export, archive inventory, baseline comparison, and 7/30/90-day local trend summaries;
+- optional session-duration targets with explicit completion events;
+- raw time/channel and band-power heatmaps;
+- static landing site explaining scope, architecture, guardrails, and demo screenshots.
 
 Explicitly not implemented yet:
 

@@ -243,6 +243,31 @@ RowLayout {
                     }
                 }
 
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 8
+                    Text { text: "Target"; color: theme.textSecondary; font.pixelSize: 11; Layout.preferredWidth: 54 }
+                    Repeater {
+                        model: [
+                            { label: "Open", value: 0 },
+                            { label: "5 min", value: 5 },
+                            { label: "15 min", value: 15 },
+                            { label: "25 min", value: 25 }
+                        ]
+                        delegate: Rectangle {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 30
+                            radius: 7
+                            color: Math.abs(session.sessionTargetMinutes - modelData.value) < 0.01 ? theme.accentSoft : theme.surfaceAlt
+                            border.width: 1
+                            border.color: Math.abs(session.sessionTargetMinutes - modelData.value) < 0.01 ? theme.accent : theme.border
+                            Text { anchors.centerIn: parent; text: modelData.label; color: theme.text; font.pixelSize: 11 }
+                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: session.setSessionTargetMinutes(modelData.value) }
+                        }
+                    }
+                }
+
                 Item { Layout.fillHeight: true }
             }
         }

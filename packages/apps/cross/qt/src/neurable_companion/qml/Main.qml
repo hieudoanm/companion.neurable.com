@@ -159,7 +159,7 @@ ApplicationWindow {
                     }
                     Item { Layout.fillWidth: true }
                     Text {
-                        text: session.sourceKind === "lsl" ? "LSL input · local-first · independent" : "Synthetic 12-channel telemetry · hardware-free"
+                        text: session.sourceKind === "lsl" ? "LSL input · local-first · independent" : session.sourceKind === "replay" ? "CSV replay · local file · independent" : "Synthetic 12-channel telemetry · hardware-free"
                         color: theme.textSecondary
                         font.pixelSize: 11
                     }

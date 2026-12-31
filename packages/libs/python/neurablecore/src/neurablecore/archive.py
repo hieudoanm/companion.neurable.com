@@ -130,3 +130,53 @@ def compare_to_baseline(
         "alpha_peak_delta": alpha_delta,
         "quality_delta": quality_delta,
     }
+
+
+def longitudinal_summary(archives: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Summarize local archive quality over 7/30/90-day lookback windows.
+
+    The summary is intentionally small and transparent: counts, mean quality,
+    mean alpha peak when present, and reportable check-in counts. It is a local
+    personal trend helper, not a clinical or cognitive-aging measurement.
+    """
+    from datetime import UTC, datetime
+
+    def archive_time(item: dict[str, Any]) -> datetime | None:
+        raw = str(item.get("createdAt", ""))
+        try:
+            return datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except ValueError:
+            pass
+        try:
+            return datetime.strptime(str(item.get("name", "")), "%Y%m%d-%H%M%S").replace(tzinfo=UTC)
+        except ValueError:
+            return None
+
+    now = datetime.now(UTC)
+    rows: list[dict[str, Any]] = []
+    for days in (7, 30, 90):
+        selected = []
+        for item in archives:
+            stamp = archive_time(item)
+            if stamp is None:
+                continue
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=UTC)
+            if 0 <= (now - stamp).days < days:
+                selected.append(item)
+        quality_values = [float(item.get("qualityScore", 0.0)) for item in selected]
+        alpha_values = [
+            float(item.get("alphaPeak", 0.0))
+            for item in selected
+            if float(item.get("alphaPeak", 0.0)) > 0
+        ]
+        rows.append(
+            {
+                "window": f"{days} days",
+                "sessions": len(selected),
+                "meanQuality": sum(quality_values) / len(quality_values) if quality_values else 0.0,
+                "meanAlphaPeak": sum(alpha_values) / len(alpha_values) if alpha_values else 0.0,
+                "checkins": sum(1 for item in selected if item.get("checkinReportable")),
+            }
+        )
+    return rows

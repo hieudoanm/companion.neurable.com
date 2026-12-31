@@ -49,7 +49,7 @@ An export directory is a self-contained local archive:
 
 ```text
 YYYYMMDD-HHMMSS/
-  eeg.csv          # sample-major rows, one column per channel
+  eeg.csv          # time_s plus sample-major channel columns
   metrics.json     # final MetricsSnapshot
   events.json      # timestamped annotations and system events
   notes.txt        # operator-authored plain-text notes
@@ -73,13 +73,15 @@ Required keys:
 
 Optional keys include `session_type`, `event_count`, `elapsed_seconds`,
 `notes_file`, `events_json`, `checkin_json`, `created_at`, `software_version`,
-`seed`, and `analysis_window_seconds`.
+`seed`, `analysis_window_seconds`, `artifact_sensitivity`, and
+`session_target_minutes`.
 
 ## Application settings
 
-Theme preference is persisted through Qt settings. Analysis window length and
-artifact sensitivity are session-local controls until a durable settings schema
-is needed; they must never alter already-exported raw samples.
+Theme preference is persisted through Qt settings. Analysis window length,
+artifact sensitivity, and session-duration target are session-local controls
+until a durable settings schema is needed; they must never alter
+already-exported raw samples.
 
 ## Personal baseline
 

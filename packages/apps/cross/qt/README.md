@@ -2,7 +2,7 @@
 
 PySide6 + QtQuick/QML local-first workstation for 12-channel headphone-shaped EEG telemetry.
 
-The initial application streams deterministic synthetic EEG at the public Research Kit shape (12 channels, 500 Hz), visualizes raw traces and spectral state heuristics, exposes quality gates, records manual session markers, and exports local CSV/JSON sessions. Optional LSL input is a research interoperability boundary; it is not proprietary Neurable hardware support.
+The application streams deterministic synthetic EEG at the public Research Kit shape (12 channels, 500 Hz), replays validated companion CSV sessions, visualizes raw traces/spectral heuristics/heatmaps, exposes quality gates, records markers and notes, runs resting-state check-ins, compares personal baselines, browses the local archive, summarizes 7/30/90-day local trends, supports session-duration targets, and exports self-contained CSV/JSON/TXT session folders. Optional LSL input is a research interoperability boundary; it is not proprietary Neurable hardware support.
 
 ## Commands
 

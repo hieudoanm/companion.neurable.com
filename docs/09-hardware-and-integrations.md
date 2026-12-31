@@ -18,9 +18,9 @@ variation, occasional artifacts. It is development data only.
 
 ## CSV replay source
 
-Specified for the completion pass. It loads a validated exported CSV and returns
-chunks in acquisition order. Replay must be visibly labelled and must not claim
-live biological acquisition.
+Implemented. It loads a validated exported CSV and returns chunks in
+acquisition order. Replay is visibly labelled and never claims live biological
+acquisition.
 
 ## LSL inlet
 

@@ -19,7 +19,7 @@ QT_QPA_PLATFORM=offscreen uv run python -m neurable_companion --smoke
 - `core/events.py` — portable manual/session event model.
 - `controllers/session.py` — GUI-thread session state, ring-buffer ownership, worker-boundary export/source jobs exposed to QML.
 - `controllers/theme.py` — dark/light design tokens.
-- `qml/` — Live, Analysis, Quality, and Settings pages. Scientific logic must not move into QML.
+- `qml/` — Live, Analysis, Quality, Review, and Settings pages. Scientific logic must not move into QML.
 
 ## Conventions
 

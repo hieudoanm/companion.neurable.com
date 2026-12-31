@@ -13,6 +13,7 @@ from neurablecore.archive import (
     build_baseline,
     compare_to_baseline,
     load_checkin,
+    longitudinal_summary,
     scan_session_archives,
 )
 from neurablecore.checkin import evaluate_check_in
@@ -87,6 +88,7 @@ class SessionController(QObject):
         self._active_started_at = 0.0
         self._sample_count = 0
         self._session_type = "Work"
+        self._session_target_minutes = 0.0
         self._focus = 0.0
         self._load = 0.0
         self._sleepiness = 0.0
@@ -120,6 +122,7 @@ class SessionController(QObject):
         self._latest_baseline_comparison: dict[str, Any] | None = None
         self._checkin_summary = "No check-in yet"
         self._archive_model: list[dict[str, object]] = []
+        self._trend_summary: list[dict[str, object]] = []
         self._baseline: dict[str, Any] | None = None
         self._baseline_model: list[dict[str, object]] = [
             {
@@ -163,6 +166,10 @@ class SessionController(QObject):
     @Property(str, notify=stateChanged)
     def sessionType(self) -> str:
         return self._session_type
+
+    @Property(float, notify=settingsChanged)
+    def sessionTargetMinutes(self) -> float:
+        return self._session_target_minutes
 
     @Property(bool, notify=stateChanged)
     def deviceBusy(self) -> bool:
@@ -311,6 +318,10 @@ class SessionController(QObject):
     def baselineModel(self) -> list:
         return self._baseline_model
 
+    @Property(list, notify=archiveChanged)
+    def trendSummary(self) -> list:
+        return self._trend_summary
+
     @Property(str, notify=stateChanged)
     def replayPath(self) -> str:
         return self._replay_path
@@ -374,7 +385,15 @@ class SessionController(QObject):
         self._band_model = []
         self._channel_model = []
         self._warning_model = []
+        self._focus = 0.0
+        self._load = 0.0
+        self._sleepiness = 0.0
+        self._alpha_peak = 0.0
         self._quality_score = 0.0
+        self._artifact_ratio = 0.0
+        self._mean_peak_to_peak = 0.0
+        self._flatline_count = 0
+        self._high_amplitude_count = 0
         self._reportable = False
         self._latest_checkin = None
         self._latest_baseline_comparison = None
@@ -393,6 +412,16 @@ class SessionController(QObject):
         self._session_type = value
         self._record_event("session type", value, source="session")
         self.stateChanged.emit()
+
+    @Slot(float)
+    def setSessionTargetMinutes(self, value: float) -> None:
+        clipped = 0.0 if value <= 0 else float(np.clip(value, 1.0, 180.0))
+        if clipped == self._session_target_minutes:
+            return
+        self._session_target_minutes = clipped
+        label = "open-ended" if clipped == 0 else f"{clipped:g} minutes"
+        self._record_event("session target", label, source="session")
+        self.settingsChanged.emit()
 
     @Slot(str)
     def addMarker(self, name: str) -> None:
@@ -457,7 +486,7 @@ class SessionController(QObject):
         if self._job_active:
             return
         was_running = self._running
-        self.pause()
+        self.reset()
         self.stream = SyntheticNeurableEEG(config=self.config, seed=11)
         self._source_kind = "synthetic"
         self._source_detail = "Deterministic hardware-free development stream"
@@ -524,7 +553,13 @@ class SessionController(QObject):
                     if payload is not None:
                         checkins.append(payload)
                 baseline = build_baseline(checkins)
-                return {"ok": True, "archives": archives, "baseline": baseline}
+                trends = longitudinal_summary(archives)
+                return {
+                    "ok": True,
+                    "archives": archives,
+                    "baseline": baseline,
+                    "trends": trends,
+                }
             except Exception as exc:  # noqa: BLE001 - surfaced as operator status
                 return {"ok": False, "error": str(exc)}
 
@@ -554,6 +589,7 @@ class SessionController(QObject):
         source_kind = self._source_kind
         analysis_window = self._analysis_window_seconds
         sensitivity = self._artifact_sensitivity
+        target_minutes = self._session_target_minutes
         self._begin_job("Exporting local session")
 
         def work() -> dict[str, object]:
@@ -584,6 +620,7 @@ class SessionController(QObject):
                     "software_version": "0.1.0",
                     "analysis_window_seconds": analysis_window,
                     "artifact_sensitivity": sensitivity,
+                    "session_target_minutes": target_minutes,
                 }
                 if checkin_path is not None:
                     extra["checkin_json"] = checkin_path.name
@@ -725,6 +762,7 @@ class SessionController(QObject):
         self._job_label = ""
         if name == "lsl-connect":
             if payload.get("ok"):
+                self.reset()
                 self.stream = payload["stream"]  # type: ignore[assignment,index]
                 self._source_kind = "lsl"
                 self._source_detail = (
@@ -736,7 +774,7 @@ class SessionController(QObject):
                 self._status = f"LSL unavailable: {payload.get('error', 'unknown error')}"
         elif name == "replay-connect":
             if payload.get("ok"):
-                self.pause()
+                self.reset()
                 self.stream = payload["stream"]  # type: ignore[assignment,index]
                 self._source_kind = "replay"
                 samples = int(payload.get("samples", 0) or 0)
@@ -751,6 +789,7 @@ class SessionController(QObject):
             if payload.get("ok"):
                 self._archive_model = list(payload.get("archives", []))  # type: ignore[arg-type]
                 self._baseline = payload.get("baseline")  # type: ignore[assignment]
+                self._trend_summary = list(payload.get("trends", []))  # type: ignore[arg-type]
                 self._update_baseline_model(self._latest_baseline_comparison)
             else:
                 self._archive_model = []
@@ -793,6 +832,15 @@ class SessionController(QObject):
         if getattr(self.stream, "exhausted", False):
             self.pause()
             self._status = "Replay complete — local session data retained in memory"
+        target_seconds = self._session_target_minutes * 60.0
+        if self._running and target_seconds > 0 and self._elapsed_now() >= target_seconds:
+            self._record_event(
+                "session complete",
+                f"{self._session_target_minutes:g} minute target",
+                source="session",
+            )
+            self.pause()
+            self._status = "Session target complete — review or export the local archive"
         self.stateChanged.emit()
 
     def _update_metrics(self) -> None:

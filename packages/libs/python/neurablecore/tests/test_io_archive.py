@@ -1,10 +1,16 @@
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from neurablecore.archive import build_baseline, compare_to_baseline, scan_session_archives
+from neurablecore.archive import (
+    build_baseline,
+    compare_to_baseline,
+    longitudinal_summary,
+    scan_session_archives,
+)
 from neurablecore.cli import main
 from neurablecore.export import write_samples_csv
 from neurablecore.io import read_samples_csv, validate_samples_csv
@@ -89,3 +95,23 @@ def test_archive_scan_and_personal_baseline(tmp_path: Path) -> None:
     assert comparison is not None
     assert comparison["alpha_peak_delta"] == 0.0
     assert comparison["band_delta"]["alpha"] == 0.0
+
+
+def test_longitudinal_summary_windows() -> None:
+    now = datetime.now(UTC).isoformat()
+    rows = longitudinal_summary(
+        [
+            {
+                "createdAt": now,
+                "name": "20260101-120000",
+                "qualityScore": 80.0,
+                "alphaPeak": 10.0,
+                "checkinReportable": True,
+            }
+        ]
+    )
+
+    assert [row["window"] for row in rows] == ["7 days", "30 days", "90 days"]
+    assert rows[0]["sessions"] == 1
+    assert rows[0]["checkins"] == 1
+    assert rows[0]["meanQuality"] == 80.0

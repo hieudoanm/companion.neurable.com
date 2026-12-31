@@ -44,6 +44,8 @@ def test_controller_marker_checkin_and_reset(qapp):
         assert controller.eventCount == 1
         assert controller.eventModel[0]["label"] == "noise"
         assert controller.eventModel[0]["timeLabel"] in {"00:00", "00:01"}
+        assert controller.trendMarkers
+        assert 0.0 <= controller.trendMarkers[0]["x"] <= 1.0
 
         controller.runCheckIn()
         assert controller.eventCount == 2
@@ -68,6 +70,24 @@ def test_controller_session_type_is_constrained(qapp):
         assert controller.sessionType == "Study"
         controller.setSessionType("Invalid")
         assert controller.sessionType == "Study"
+    finally:
+        controller.shutdown()
+        controller.deleteLater()
+
+
+def test_session_target_completes_session(qapp):
+    controller = SessionController()
+    try:
+        controller.setSessionTargetMinutes(1.0)
+        assert controller.sessionTargetMinutes == 1.0
+        controller._running = True
+        controller._active_started_at = time.monotonic()
+        controller._elapsed = 60.1
+        controller._tick()
+
+        assert not controller.running
+        assert "Session target complete" in controller.status
+        assert any("session complete" in item["label"] for item in controller.eventModel)
     finally:
         controller.shutdown()
         controller.deleteLater()

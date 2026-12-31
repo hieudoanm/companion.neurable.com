@@ -15,7 +15,6 @@ class SessionEvent:
     value: str = ""
     source: str = "manual"
 
-
     def as_dict(self) -> dict[str, object]:
         """Serialize the event for portable JSON export."""
         return {

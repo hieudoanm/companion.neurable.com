@@ -19,21 +19,33 @@ RowLayout {
             spacing: 12
             MetricCard {
                 Layout.fillWidth: true; Layout.fillHeight: true
-                label: "Quality score"; value: session.qualityScore
+                label: "Quality"; value: session.qualityScore
                 detail: session.reportable ? "clean enough for display" : "metrics suppressed"
                 meterColor: session.qualityScore >= 55 ? theme.success : theme.error
             }
             MetricCard {
                 Layout.fillWidth: true; Layout.fillHeight: true
-                label: "Artifact ratio"; value: session.artifactRatio
+                label: "Artifact"; value: session.artifactRatio
                 detail: "transient samples in current window"
                 meterColor: session.artifactRatio > 8 ? theme.warning : theme.cyan
             }
             MetricCard {
                 Layout.fillWidth: true; Layout.fillHeight: true
-                label: "Mean peak-to-peak"; value: session.meanPeakToPeak; suffix: " µV"
+                label: "Mean p-p"; value: session.meanPeakToPeak; suffix: " µV"
                 detail: "synthetic units in development mode"
                 meterColor: theme.violet
+            }
+            MetricCard {
+                Layout.fillWidth: true; Layout.fillHeight: true
+                label: "Flatline"; value: session.flatlineCount; suffix: ""
+                detail: "low-variance channels"
+                meterColor: session.flatlineCount ? theme.error : theme.success
+            }
+            MetricCard {
+                Layout.fillWidth: true; Layout.fillHeight: true
+                label: "High amp"; value: session.highAmplitudeCount; suffix: ""
+                detail: "clipping/contact suspects"
+                meterColor: session.highAmplitudeCount ? theme.error : theme.success
             }
         }
 

@@ -22,9 +22,7 @@ def write_samples_csv(
     output.parent.mkdir(parents=True, exist_ok=True)
     data = np.asarray(samples, dtype=np.float32)
     if data.ndim != 2 or data.shape[1] != len(config.channels):
-        raise ValueError(
-            f"expected samples shaped (n, {len(config.channels)}), got {data.shape}"
-        )
+        raise ValueError(f"expected samples shaped (n, {len(config.channels)}), got {data.shape}")
     time = np.arange(data.shape[0], dtype=np.float64) / config.sampling_rate
     table = np.column_stack([time, data])
     header = "time_s," + ",".join(config.channels)

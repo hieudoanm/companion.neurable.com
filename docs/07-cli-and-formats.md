@@ -11,12 +11,11 @@ uv run neurable-companion validate-csv /path/to/eeg.csv
 
 ## CSV sample format
 
-- Header row: `L1..L6,R1..R6` exactly in configured order.
-- One row per sample.
+- Header row: `time_s,L1..L6,R1..R6` exactly in configured order.
+- One row per sample; `time_s` is seconds since the start of the exported capture.
 - Numeric float values in microvolts-shaped units.
-- No timestamps in v1 because the fixed sampling rate and row index define
-  sample time; future hardware formats may add timestamp columns only with a
-  format-version bump.
+- The fixed sampling rate must match the spacing of `time_s`; replay validation
+  rejects inconsistent or non-monotonic sample times.
 
 ## JSON formats
 

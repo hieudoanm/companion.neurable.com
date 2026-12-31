@@ -17,6 +17,7 @@
 - Track elapsed time, sample count, channel count, sampling rate, source kind,
   and session type.
 - Support Work, Study, Creative, Entertainment, and Other session types.
+- Support an optional duration target with an explicit completion event.
 - Add manual markers with optional labels.
 - Add session notes before export.
 - Preserve the most recent samples in a bounded in-memory ring buffer.
@@ -39,6 +40,8 @@
 - Reload a compatible exported CSV for replay/review.
 - Compare the current check-in against the most recent reportable archived
   baseline where available.
+- Summarize local archive counts, reportable check-ins, and mean quality over
+  7/30/90-day windows without clinical interpretation.
 - Keep all storage in user-visible files under the local export directory.
 
 ### Visualization

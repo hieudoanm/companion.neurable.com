@@ -58,9 +58,59 @@ RowLayout {
                 }
             }
 
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 172
+                radius: 12
+                color: theme.surfaceAlt
+                border.width: 1
+                border.color: theme.border
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 12
+                    spacing: 7
+                    Column {
+                        Layout.fillWidth: true
+                        Text { text: "Longitudinal archive summary"; color: theme.text; font.pixelSize: 13; font.weight: Font.DemiBold }
+                        Text { text: "Local session counts and mean quality over 7/30/90-day windows"; color: theme.textMuted; font.pixelSize: 10 }
+                    }
+                    Repeater {
+                        model: session.trendSummary
+                        delegate: Rectangle {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 25
+                            radius: 6
+                            color: theme.surface
+                            border.width: 1
+                            border.color: theme.border
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 8
+                                anchors.rightMargin: 8
+                                Text { text: modelData.window; color: theme.textSecondary; font.pixelSize: 10; Layout.preferredWidth: 54 }
+                                Text { text: modelData.sessions + " sessions"; color: theme.text; font.pixelSize: 10; Layout.fillWidth: true; elide: Text.ElideRight }
+                                Text { text: modelData.checkins + " check-ins"; color: theme.textMuted; font.pixelSize: 10; Layout.preferredWidth: 72; elide: Text.ElideRight }
+                                Text { text: modelData.meanQuality.toFixed(0) + "% quality"; color: theme.cyan; font.pixelSize: 10; font.weight: Font.DemiBold }
+                            }
+                        }
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: "Descriptive local statistics, not cognitive-aging or clinical measures."
+                        color: theme.textMuted
+                        font.pixelSize: 9
+                        wrapMode: Text.WordWrap
+                    }
+                }
+            }
+
             Flickable {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                Layout.preferredHeight: 220
+                Layout.minimumHeight: 120
                 contentWidth: width
                 contentHeight: archiveColumn.implicitHeight
                 clip: true
@@ -92,7 +142,7 @@ RowLayout {
                         delegate: Rectangle {
                             required property var modelData
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 82
+                            Layout.preferredHeight: 96
                             radius: 12
                             color: theme.surfaceAlt
                             border.width: 1
@@ -130,6 +180,13 @@ RowLayout {
                                         font.pixelSize: 10
                                         elide: Text.ElideRight
                                     }
+                                    Text {
+                                        width: parent.width
+                                        text: modelData.path
+                                        color: theme.textMuted
+                                        font.pixelSize: 9
+                                        elide: Text.ElideMiddle
+                                    }
                                 }
                                 ActionButton {
                                     Layout.preferredWidth: 82
@@ -143,6 +200,8 @@ RowLayout {
                     }
                 }
             }
+
+
         }
     }
 

@@ -30,7 +30,9 @@ cd packages/apps/cross/qt
 uv sync --python 3.12 --group dev
 uv run pytest
 uv run ruff check .
+uv run ruff format --check .
 QT_QPA_PLATFORM=offscreen uv run python -m neurable_companion --smoke
+uv run python scripts/capture_screenshots.py
 ```
 
 ## Conventions

@@ -172,8 +172,7 @@ def compute_metrics(
     """Compute spectral state heuristics for a channel-major EEG window."""
     matrix = band_power_matrix(window, sampling_rate)
     names = tuple(
-        channel_names
-        or [f"ch{index}" for index in range(len(next(iter(matrix.values()))))]
+        channel_names or [f"ch{index}" for index in range(len(next(iter(matrix.values()))))]
     )
     channel_band_power = {
         name: {channel: float(matrix[name][index]) for index, channel in enumerate(names)}

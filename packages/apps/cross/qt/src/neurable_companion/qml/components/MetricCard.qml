@@ -17,27 +17,23 @@ Rectangle {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 15
-        spacing: 8
+        anchors.margins: 10
+        spacing: 4
 
-        RowLayout {
+        Text {
+            text: root.label
+            color: theme.textSecondary
+            font.pixelSize: 11
+            font.weight: Font.Medium
+            elide: Text.ElideRight
             Layout.fillWidth: true
-            Text {
-                text: root.label
-                color: theme.textSecondary
-                font.pixelSize: 12
-                font.weight: Font.Medium
-                elide: Text.ElideRight
-                Layout.fillWidth: true
-            }
-            Text {
-                text: root.valueText.length ? root.valueText : Math.round(root.value) + root.suffix
-                color: theme.text
-                font.pixelSize: 21
-                font.weight: Font.DemiBold
-            }
         }
-
+        Text {
+            text: root.valueText.length ? root.valueText : Math.round(root.value) + root.suffix
+            color: theme.text
+            font.pixelSize: 20
+            font.weight: Font.DemiBold
+        }
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 5
@@ -51,11 +47,10 @@ Rectangle {
                 Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
             }
         }
-
         Text {
             text: root.detail
             color: theme.textMuted
-            font.pixelSize: 11
+            font.pixelSize: 10
             elide: Text.ElideRight
             Layout.fillWidth: true
         }

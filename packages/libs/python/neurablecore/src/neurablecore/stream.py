@@ -9,9 +9,7 @@ import numpy as np
 # Neurable does not publish a consumer-facing standard 10-20 montage for the
 # ear-cushion sensors. These neutral labels avoid implying a proprietary or
 # clinically validated electrode layout.
-CHANNELS = tuple(f"L{index}" for index in range(1, 7)) + tuple(
-    f"R{index}" for index in range(1, 7)
-)
+CHANNELS = tuple(f"L{index}" for index in range(1, 7)) + tuple(f"R{index}" for index in range(1, 7))
 
 
 @dataclass(frozen=True)
@@ -157,9 +155,7 @@ class LSLStream:
         self.inlet = pylsl.StreamInlet(streams[0])
 
     def read(self) -> np.ndarray:
-        chunk, _timestamps = self.inlet.pull_chunk(
-            timeout=0.0, max_samples=self.config.chunk_size
-        )
+        chunk, _timestamps = self.inlet.pull_chunk(timeout=0.0, max_samples=self.config.chunk_size)
         if not chunk:
             return np.empty((0, len(self.config.channels)), dtype=np.float32)
         return np.asarray(chunk, dtype=np.float32)

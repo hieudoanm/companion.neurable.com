@@ -9,7 +9,7 @@
 - Initial tests, CI, formatting, smoke validation.
 - Initial dark/light/compact/artifact/event screenshots.
 
-## Milestone 2 — Local-first application completion (active)
+## Milestone 2 — Local-first application completion (complete)
 
 Completion criteria:
 
@@ -33,9 +33,10 @@ Completion criteria:
 
 ## Milestone 4 — Companion experience
 
-- Configurable session-duration targets and completion flow.
+- ~~Configurable session-duration targets and completion flow~~ — implemented foundation.
+- ~~7/30/90-day local archive summaries~~ — implemented foundation.
 - Local audio-cue experiment behind explicit operator control.
-- richer longitudinal trends over 7/30/90 days from local archives.
+- Richer longitudinal visualizations and exportable trend statistics.
 - Optional encrypted user-controlled sync design, if ever needed.
 
 ## Milestone 5 — Real hardware readiness

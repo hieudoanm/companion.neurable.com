@@ -84,6 +84,7 @@ Required elements:
 - Source selector: synthetic, CSV replay, LSL.
 - CSV replay file picker and validation status.
 - Analysis-window and artifact-sensitivity controls.
+- Session-duration target selection and completion behavior.
 - Export directory display and explicit export action.
 - Scientific guardrails and hardware roadmap.
 
