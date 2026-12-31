@@ -1,10 +1,17 @@
 """Neurable Companion scientific core."""
 
 from neurablecore.metrics import MetricsSnapshot, compute_metrics
-from neurablecore.stream import CHANNELS, RingBuffer, StreamConfig, SyntheticNeurableEEG
+from neurablecore.stream import (
+    CHANNELS,
+    CSVReplayStream,
+    RingBuffer,
+    StreamConfig,
+    SyntheticNeurableEEG,
+)
 
 __all__ = [
     "CHANNELS",
+    "CSVReplayStream",
     "MetricsSnapshot",
     "RingBuffer",
     "StreamConfig",

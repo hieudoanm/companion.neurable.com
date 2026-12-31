@@ -99,23 +99,32 @@ def band_power_matrix(window: np.ndarray, sampling_rate: int) -> dict[str, np.nd
 
 
 def estimate_quality(
-    window: np.ndarray, channel_names: tuple[str, ...] | list[str] | None = None
+    window: np.ndarray,
+    channel_names: tuple[str, ...] | list[str] | None = None,
+    *,
+    sensitivity: float = 1.0,
 ) -> QualitySnapshot:
     """Estimate acquisition quality from simple, inspectable artifact rules."""
     x = np.asarray(window, dtype=np.float64)
     if x.ndim != 2 or x.shape[1] == 0:
         return QualitySnapshot(0.0, (), (), 1.0, 0.0)
 
+    sensitivity = float(np.clip(sensitivity, 0.5, 2.0))
     names = tuple(channel_names or [f"ch{index}" for index in range(x.shape[0])])
     std = x.std(axis=1)
     peak_to_peak = np.ptp(x, axis=1)
     flatline = tuple(names[index] for index in np.flatnonzero(std < 0.35))
     high_amplitude = tuple(
-        names[index] for index in np.flatnonzero((peak_to_peak > 180.0) | (std > 80.0))
+        names[index]
+        for index in np.flatnonzero(
+            (peak_to_peak > 180.0 / sensitivity) | (std > 80.0 / sensitivity)
+        )
     )
 
     centered = x - x.mean(axis=1, keepdims=True)
-    threshold = np.maximum(6.0 * centered.std(axis=1, keepdims=True), 45.0)
+    threshold = np.maximum(
+        (6.0 / sensitivity) * centered.std(axis=1, keepdims=True), 45.0 / sensitivity
+    )
     artifact_ratio = float(np.mean(np.abs(centered) > threshold))
     mean_peak_to_peak = float(np.mean(peak_to_peak))
 
@@ -157,6 +166,8 @@ def compute_metrics(
     window: np.ndarray,
     sampling_rate: int,
     channel_names: tuple[str, ...] | list[str] | None = None,
+    *,
+    artifact_sensitivity: float = 1.0,
 ) -> MetricsSnapshot:
     """Compute spectral state heuristics for a channel-major EEG window."""
     matrix = band_power_matrix(window, sampling_rate)
@@ -169,7 +180,7 @@ def compute_metrics(
         for name in BANDS
     }
     mean_power = {name: float(np.mean(values)) for name, values in matrix.items()}
-    quality = estimate_quality(window, names)
+    quality = estimate_quality(window, names, sensitivity=artifact_sensitivity)
 
     alpha = mean_power["alpha"]
     beta = mean_power["beta"]

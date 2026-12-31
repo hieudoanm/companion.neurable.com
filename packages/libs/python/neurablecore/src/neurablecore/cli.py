@@ -38,6 +38,12 @@ def build_parser() -> argparse.ArgumentParser:
     checkin.add_argument("--seed", type=int, default=11)
     checkin.add_argument("--sampling-rate", type=int, default=500)
     checkin.add_argument("--chunk-size", type=int, default=50)
+
+    validate = subparsers.add_parser(
+        "validate-csv", help="validate a companion CSV export before replay"
+    )
+    validate.add_argument("input", type=Path)
+    validate.add_argument("--sampling-rate", type=int, default=500)
     return parser
 
 
@@ -96,6 +102,19 @@ def run_check_in(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_validate_csv(args: argparse.Namespace) -> int:
+    from neurablecore.io import validate_samples_csv
+    from neurablecore.stream import CHANNELS
+
+    try:
+        count = validate_samples_csv(args.input, CHANNELS, args.sampling_rate)
+    except ValueError as exc:
+        print(f"invalid CSV: {exc}")
+        return 1
+    print(f"valid CSV: {count} samples at {args.sampling_rate} Hz")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -103,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_simulate(args)
     if args.command == "check-in":
         return run_check_in(args)
+    if args.command == "validate-csv":
+        return run_validate_csv(args)
     parser.error(f"unknown command: {args.command}")
     return 2
 

@@ -67,3 +67,27 @@ def write_session_manifest(
         payload.update(extra)
     output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
     return output
+
+
+def write_events_json(path: str | Path, events: list[dict[str, Any]]) -> Path:
+    """Write ordered session events as stable JSON."""
+    output = Path(path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(events, indent=2, sort_keys=True) + "\n")
+    return output
+
+
+def write_notes_txt(path: str | Path, notes: str) -> Path:
+    """Write operator-authored session notes as plain UTF-8 text."""
+    output = Path(path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(notes.rstrip() + "\n")
+    return output
+
+
+def write_checkin_json(path: str | Path, payload: dict[str, Any]) -> Path:
+    """Write a check-in summary and optional personal baseline comparison."""
+    output = Path(path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    return output

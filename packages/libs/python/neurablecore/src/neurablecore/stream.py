@@ -100,6 +100,45 @@ class SyntheticNeurableEEG:
         return np.asarray(rows, dtype=np.float32).T
 
 
+class CSVReplayStream:
+    """Replay a validated companion CSV through the same acquisition boundary."""
+
+    def __init__(
+        self,
+        path: str,
+        config: StreamConfig | None = None,
+        *,
+        loop: bool = False,
+    ) -> None:
+        from neurablecore.io import read_samples_csv
+
+        self.config = config or StreamConfig()
+        self.samples = read_samples_csv(
+            path,
+            self.config.channels,
+            self.config.sampling_rate,
+        )
+        self.loop = loop
+        self.position = 0
+        self.exhausted = False
+
+    @property
+    def sample_count(self) -> int:
+        return int(self.samples.shape[0])
+
+    def read(self) -> np.ndarray:
+        """Read the next sample-major chunk, or an empty chunk at end of replay."""
+        if self.position >= self.sample_count:
+            if not self.loop:
+                self.exhausted = True
+                return np.empty((0, len(self.config.channels)), dtype=np.float32)
+            self.position = 0
+        end = min(self.position + self.config.chunk_size, self.sample_count)
+        chunk = self.samples[self.position : end].copy()
+        self.position = end
+        return chunk
+
+
 class LSLStream:
     """Optional Lab Streaming Layer inlet implementing the same acquisition boundary."""
 
