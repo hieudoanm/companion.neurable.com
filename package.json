@@ -24,6 +24,20 @@
     "format:qt": "cd packages/apps/cross/qt && uv run ruff format --check .",
     "smoke:qt": "cd packages/apps/cross/qt && QT_QPA_PLATFORM=offscreen uv run python -m neurable_companion --smoke",
     "lint:python": "cd packages/libs/python/neurablecore && uv run ruff check .",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:python && pnpm lint:python && pnpm test:qt && pnpm lint:qt && pnpm format:qt && pnpm smoke:qt"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:python && pnpm lint:python && pnpm test:qt && pnpm lint:qt && pnpm format:qt && pnpm smoke:qt",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write"
   }
 }
