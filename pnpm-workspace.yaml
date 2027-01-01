@@ -1,5 +1,7 @@
 packages:
   - 'packages/landing'
 
+minimumReleaseAge: 0
+
 overrides:
   electron-to-chromium: 1.5.515
