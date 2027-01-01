@@ -1,5 +1,5 @@
 {
-  "name": "@neurable-companion/workspace",
+  "name": "@companion.neurable.com/workspace",
   "version": "0.1.0",
   "private": true,
   "description": "Neurable Companion — open local-first EEG companion and research workstation",
@@ -13,11 +13,11 @@
     "node": ">=26.15.1"
   },
   "scripts": {
-    "dev": "pnpm --filter @neurable-companion/landing dev",
-    "build": "pnpm --filter @neurable-companion/landing build",
-    "lint": "pnpm --filter @neurable-companion/landing lint",
-    "test": "pnpm --filter @neurable-companion/landing test",
-    "typecheck": "pnpm --filter @neurable-companion/landing typecheck",
+    "dev": "pnpm --filter @companion.neurable.com/landing dev",
+    "build": "pnpm --filter @companion.neurable.com/landing build",
+    "lint": "pnpm --filter @companion.neurable.com/landing lint",
+    "test": "pnpm --filter @companion.neurable.com/landing test",
+    "typecheck": "pnpm --filter @companion.neurable.com/landing typecheck",
     "test:python": "cd packages/libs/python/neurablecore && uv run pytest",
     "test:qt": "cd packages/apps/cross/qt && uv run pytest",
     "lint:qt": "cd packages/apps/cross/qt && uv run ruff check .",

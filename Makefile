@@ -1,19 +1,19 @@
 .PHONY: dev build lint typecheck test test-python lint-python test-qt lint-qt format-qt smoke-qt check clean
 
 dev:
-	pnpm --filter @neurable-companion/landing dev
+	pnpm --filter @companion.neurable.com/landing dev
 
 build:
-	pnpm --filter @neurable-companion/landing build
+	pnpm --filter @companion.neurable.com/landing build
 
 lint:
-	pnpm --filter @neurable-companion/landing lint
+	pnpm --filter @companion.neurable.com/landing lint
 
 typecheck:
-	pnpm --filter @neurable-companion/landing typecheck
+	pnpm --filter @companion.neurable.com/landing typecheck
 
 test:
-	pnpm --filter @neurable-companion/landing test
+	pnpm --filter @companion.neurable.com/landing test
 
 test-python:
 	cd packages/libs/python/neurablecore && uv run pytest
